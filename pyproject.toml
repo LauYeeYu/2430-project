@@ -1,0 +1,41 @@
+[project]
+name = "rollout-sched"
+version = "0.1.0"
+description = "Length-history-aware scheduling of on-policy RL rollouts"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+]
+
+[project.optional-dependencies]
+# GPU inference stack used for profiling and in-engine validation.
+engine = [
+    "sglang==0.5.22",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rollout_sched", "src/expert_reloc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint.per-file-ignores]
+# Recipe scripts run in the Miles image and on cluster hosts; keep timezone.utc (no datetime.UTC needed) and the
+# broad excepts around best-effort cluster waits and log archiving.
+"recipes/**" = ["UP017", "BLE001"]

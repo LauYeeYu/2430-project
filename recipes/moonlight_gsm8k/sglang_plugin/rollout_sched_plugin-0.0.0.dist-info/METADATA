@@ -1,0 +1,9 @@
+Metadata-Version: 2.1
+Name: rollout-sched-plugin
+Version: 0.0.0
+Summary: Registers rollout_sched.live.engine_patch:install as the SGLang plugin "rollout_sched".
+
+Our rollout scheduler's SGLang plugin, found without a pip install: put this directory's parent
+(recipes/moonlight_gsm8k/sglang_plugin) and the repository's src/ on the engine's PYTHONPATH, and
+set ROLLOUT_SCHED_PATCH=1 to switch the patches on (src/rollout_sched/live/engine_patch.py).
+SGLang loads every plugin it finds while SGLANG_PLUGINS is unset; if it is set, add rollout_sched.

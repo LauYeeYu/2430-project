@@ -1,0 +1,10 @@
+# --sglang-config for --record-routing: the default single rollout fleet (two TP4 x EP4 engines on all 8 GPUs) with
+# routed-expert capture on. Miles skips --sglang-enable-return-routed-experts on the CLI; group overrides apply it.
+sglang:
+  - name: default
+    server_groups:
+      - worker_type: regular
+        num_gpus: 8
+        num_gpus_per_engine: 4
+        overrides:
+          enable_return_routed_experts: true

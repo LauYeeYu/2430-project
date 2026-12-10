@@ -1,0 +1,13 @@
+Bootstrap: docker
+From: radixark/miles@sha256:eee70310d26e43cb7c90d9d558a62a0db8af4d0190f49b3ba752b55fee8a4639
+
+%post
+    # Docker starts as root; ordinary Singularity users must read editable sources.
+    chmod a+rx /root
+    for d in /root/miles /root/Megatron-LM /root/torchtitan /root/.local /root/.cargo; do
+        if [ -d "$d" ]; then chmod -R a+rX "$d"; fi
+    done
+
+%labels
+    org.opencontainers.image.source https://github.com/radixark/miles
+    upstream.digest sha256:eee70310d26e43cb7c90d9d558a62a0db8af4d0190f49b3ba752b55fee8a4639

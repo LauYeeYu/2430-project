@@ -1,0 +1,2 @@
+[sglang.srt.plugins]
+rollout_sched = rollout_sched.live.engine_patch:install
